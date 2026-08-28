@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Eduarda Valentin — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #16233A;
+    --navy-deep: #0E1826;
+    --gold: #C9A227;
+    --paper: #F6F2E7;
+    --ink: #1B2536;
+    --slate: #6E7A8A;
+    --line: rgba(22,35,58,0.12);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color:inherit; }
+
+  /* ---------- Ledger texture ---------- */
+  .ledger-bg{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 37px,
+      rgba(22,35,58,0.06) 38px
+    );
+  }
+
+  /* ---------- Header / Hero ---------- */
+  header{
+    background: var(--navy);
+    color: var(--paper);
+    padding: 4rem 6vw 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 41px,
+      rgba(246,242,231,0.05) 42px
+    );
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--gold);
+    margin-bottom:1.2rem;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.02;
+    max-width:14ch;
+  }
+
+  .role-line{
+    display:flex;
+    align-items:center;
+    gap:0.9rem;
+    margin-top:1.4rem;
+    font-size:1.05rem;
+    color: rgba(246,242,231,0.8);
+  }
+
+  .role-line .rule{
+    width:2.4rem;
+    height:1px;
+    background: var(--gold);
+  }
+
+  .lede{
+    max-width:52ch;
+    margin-top:1.8rem;
+    color: rgba(246,242,231,0.72);
+    font-size:1rem;
+  }
+
+  /* ---------- Contact strip ---------- */
+  .contact-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2.2rem;
+    margin-top:2.6rem;
+    padding-top:1.8rem;
+    border-top:1px solid rgba(246,242,231,0.15);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color: rgba(246,242,231,0.85);
+  }
+
+  .contact-strip span{ color: var(--gold); margin-right:0.5rem; }
+
+  /* ---------- Sections ---------- */
+  main{ max-width:900px; margin:0 auto; padding: 0 6vw; }
+
+  section{ padding: 4.5rem 0; border-bottom:1px solid var(--line); }
+
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:1rem;
+    margin-bottom:2.4rem;
+  }
+
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color: var(--gold);
+    background: var(--navy);
+    padding:0.25rem 0.55rem;
+    border-radius:2px;
+  }
+
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-size:1.9rem;
+    font-weight:500;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 0.9rem 1.6rem;
+  }
+
+  .skill-item{
+    display:flex;
+    align-items:center;
+    gap:0.7rem;
+    padding:0.7rem 0;
+    border-bottom:1px dashed var(--line);
+    font-size:0.95rem;
+  }
+
+  .skill-item::before{
+    content:"";
+    width:6px; height:6px;
+    background: var(--gold);
+    border-radius:50%;
+    flex-shrink:0;
+  }
+
+  /* ---------- Experience (ledger timeline) ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.6rem;
+    padding: 1.6rem 0;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+
+  .entry:first-child{ padding-top:0; }
+  .entry:last-child{ border-bottom:none; }
+
+  .entry-loc{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color: var(--slate);
+    padding-top:0.2rem;
+  }
+
+  .entry-role{
+    font-family:'Fraunces', serif;
+    font-size:1.25rem;
+    font-weight:500;
+    margin-bottom:0.2rem;
+  }
+
+  .entry-org{
+    color: var(--gold);
+    font-weight:500;
+    font-size:0.95rem;
+    margin-bottom:0.9rem;
+  }
+
+  .entry ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:0.45rem;
+  }
+
+  .entry li{
+    font-size:0.92rem;
+    color: var(--ink);
+    padding-left:1.1rem;
+    position:relative;
+  }
+
+  .entry li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color: var(--slate);
+  }
+
+  /* ---------- Education ---------- */
+  .edu-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1rem;
+    padding:1.1rem 0;
+    border-bottom:1px dashed var(--line);
+    flex-wrap:wrap;
+  }
+
+  .edu-item:last-child{ border-bottom:none; }
+
+  .edu-name{ font-family:'Fraunces', serif; font-size:1.1rem; font-weight:500; }
+  .edu-detail{ color: var(--slate); font-size:0.9rem; }
+  .edu-year{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color: var(--gold); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--navy-deep);
+    color: rgba(246,242,231,0.6);
+    text-align:center;
+    padding:2.4rem 1rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  @media (max-width: 640px){
+    .entry{ grid-template-columns: 1fr; gap:0.5rem; }
+    .contact-strip{ gap:1.2rem 1.6rem; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Portfólio profissional</p>
+  <h1>Maria Eduarda Valentin</h1>
+  <div class="role-line">
+    <span class="rule"></span>
+    <span>Estudante de Ciências Contábeis — Unifor</span>
+  </div>
+  <p class="lede">Em busca de oportunidade para aplicar e desenvolver conhecimentos, contribuindo com responsabilidade e dedicação para o crescimento da organização, enquanto adquire experiência prática e aprimora suas habilidades profissionais.</p>
+
+  <div class="contact-strip">
+    <div><span>local</span>Maraponga, Fortaleza - CE</div>
+    <div><span>tel</span>(85) 98600-0893</div>
+    <div><span>mail</span>dudavalentin2005@gmail.com</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="reveal">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Habilidades</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item">Organização</div>
+      <div class="skill-item">Comunicação</div>
+      <div class="skill-item">Proatividade</div>
+      <div class="skill-item">Responsabilidade</div>
+      <div class="skill-item">Pontualidade</div>
+      <div class="skill-item">Prática no ERP Top, Sankhya e Informakon</div>
+      <div class="skill-item">Excel básico</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Experiência profissional</h2>
+    </div>
+
+    <div class="entry">
+      <div class="entry-loc">Fortaleza · CE</div>
+      <div>
+        <div class="entry-role">Monitora de Gestão e Governança</div>
+        <div class="entry-org">Cigesp</div>
+        <ul>
+          <li>Suporte a federações esportivas em atividades administrativas</li>
+          <li>Análise e organização de documentos</li>
+          <li>Emissão de certidões</li>
+          <li>Apoio na criação de planejamentos estratégicos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-loc">Fortaleza · CE</div>
+      <div>
+        <div class="entry-role">Estagiária Fiscal</div>
+        <div class="entry-org">Plannea Contabilidade</div>
+        <ul>
+          <li>Lançamento de notas fiscais e cadastros em geral</li>
+          <li>Conciliação bancária e apoio na elaboração de planilhas</li>
+          <li>Auxílio na rotina fiscal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-loc">Fortaleza · CE</div>
+      <div>
+        <div class="entry-role">Auxiliar Fiscal</div>
+        <div class="entry-org">Plannea Contabilidade</div>
+        <ul>
+          <li>Lançamento de notas fiscais de entrada e cadastros em geral</li>
+          <li>Apuração EFD-Reinf</li>
+          <li>Apuração ISS</li>
+          <li>Envio SPED ICMS/IPI de empresas sem movimento</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-loc">Fortaleza · CE</div>
+      <div>
+        <div class="entry-role">Assistente Fiscal</div>
+        <div class="entry-org">CR Duarte Engenharia</div>
+        <ul>
+          <li>Lançamento de notas fiscais de entrada</li>
+          <li>Emissão de notas fiscais</li>
+          <li>Escrituração de notas fiscais</li>
+          <li>Apuração EFD-Reinf</li>
+          <li>Envio EFD-Contribuições</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Formação acadêmica</h2>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-name">Ciências Contábeis</div>
+        <div class="edu-detail">Universidade de Fortaleza — Unifor</div>
+      </div>
+      <div class="edu-year">7º semestre · em andamento</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-name">Ensino Médio</div>
+        <div class="edu-detail">Colégio Guri Sênior</div>
+      </div>
+      <div class="edu-year">concluído em 2022</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Maria Eduarda Valentin — Fortaleza, CE
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
